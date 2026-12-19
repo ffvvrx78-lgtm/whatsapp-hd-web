@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WhatsApp 截圖高清防糊工具｜手機與電腦通用</title>
+  <meta name="description" content="100% 離線本機處理：將截圖高清防糊放大並跨過 WhatsApp HD 門檻，保留文字銳利度，手機與電腦皆可免安裝使用。" />
+  <meta name="theme-color" content="#128C7E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WA高清截圖" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="HD" class="brand-icon" width="38" height="38" />
+        <div>
+          <h1 data-i18n="appTitle">WhatsApp 截圖高清防糊工具</h1>
+          <p class="brand-sub" data-i18n="appSubtitle">100% 本機離線處理・圖片絕不上傳伺服器</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnInstallPwa" class="btn-pill hidden" type="button" data-i18n="btnInstall">📲 安裝 App</button>
+        <button id="btnLang" class="btn-pill" type="button" aria-label="Switch Language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 分頁導覽 -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="main" data-i18n="tabMain">⚡ 高清強化</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="notes" data-i18n="tabNotes">📌 注意事項與安裝</button>
+    </nav>
+
+    <!-- 分頁 1：主要工具 -->
+    <section id="panel-main" class="tab-panel active">
+      <!-- 顯眼提示橫幅 -->
+      <div class="alert-banner">
+        <div class="alert-title" data-i18n="tipBannerTitle">💡 高清不糊關鍵提醒</div>
+        <ul class="alert-list">
+          <li data-i18n="tipBanner1"><strong>局部截圖請直接截好範圍</strong>：Windows 按 <code>Win + Shift + S</code>、Mac 按 <code>Cmd + Ctrl + Shift + 4</code>、手機直接截圖裁好再選取。</li>
+          <li data-i18n="tipBanner2"><strong>⚠️ 請勿使用 WhatsApp 內建裁切／畫筆／加字</strong>：否則 WhatsApp 會重新壓縮變糊；貼上或分享時請確認點亮右上角 <strong>HD</strong>。</li>
+        </ul>
+      </div>
+
+      <!-- 選圖 / 貼上 / 拖曳區 -->
+      <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="選擇或貼上截圖">
+        <input id="fileInput" type="file" accept="image/*" hidden />
+        <div class="dropzone-icon">🖼️</div>
+        <div class="dropzone-title" data-i18n="dropTitle">點此選擇截圖（相簿／檔案）</div>
+        <div class="dropzone-sub" data-i18n="dropSub">手機點擊選最新截圖・電腦可直接拖曳圖片或按 Ctrl+V 貼上</div>
+        <div class="dropzone-btns">
+          <button id="btnPickFile" class="btn btn-primary" type="button" data-i18n="btnPick">📷 選擇截圖</button>
+          <button id="btnPasteClip" class="btn btn-secondary" type="button" data-i18n="btnPaste">📋 貼上剪貼簿</button>
+          <button id="btnDemo" class="btn btn-ghost" type="button" data-i18n="btnDemo">✨ 測試範例圖</button>
+        </div>
+      </div>
+
+      <!-- 強化參數設定卡片 -->
+      <div class="card">
+        <div class="card-header" data-i18n="settingsTitle">強化設定</div>
+
+        <div class="setting-group">
+          <label class="setting-label" data-i18n="modeLabel">畫質強化模式</label>
+          <div class="segmented" role="radiogroup">
+            <button type="button" class="seg-btn active" data-mode="crisp" data-i18n="modeCrisp">文字／介面（整數倍無模糊・推薦）</button>
+            <button type="button" class="seg-btn" data-mode="smooth" data-i18n="modeSmooth">照片／混合（高清插值＋銳化）</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label" for="selectMaxEdge" data-i18n="maxEdgeLabel">目標最大邊長</label>
+          <select id="selectMaxEdge" class="select">
+            <option value="3840" data-i18n="edge3840">3840 px（推薦，完美觸發 HD）</option>
+            <option value="3200" data-i18n="edge3200">3200 px（平衡畫質與檔案大小）</option>
+            <option value="2600" data-i18n="edge2600">2600 px（體積更小、傳送更快）</option>
+          </select>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="chkPad" type="checkbox" checked />
+          <span data-i18n="padLabel">細長截圖自動依背景色補邊（防止長條／單行截圖被 WhatsApp 壓糊）</span>
+        </label>
+      </div>
+
+      <!-- 結果卡片（有圖片時顯示） -->
+      <div id="resultCard" class="card result-card hidden">
+        <div class="result-top">
+          <div class="card-header no-margin" data-i18n="resultTitle">強化結果</div>
+          <span id="hdBadge" class="badge badge-hd">✓ 已達 HD 門檻</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="statOrig">原圖尺寸</div>
+            <div id="statOrigVal" class="stat-val">-</div>
+          </div>
+          <div class="stat-arrow">→</div>
+          <div class="stat-box stat-box-accent">
+            <div class="stat-label" data-i18n="statNew">強化後尺寸</div>
+            <div id="statNewVal" class="stat-val">-</div>
+          </div>
+        </div>
+
+        <div id="statMeta" class="stat-meta"></div>
+
+        <!-- 主要分享與匯出按鈕 -->
+        <div class="action-grid">
+          <button id="btnShare" class="btn btn-wa" type="button" data-i18n="btnShare">📱 分享到 WhatsApp</button>
+          <button id="btnCopy" class="btn btn-primary" type="button" data-i18n="btnCopy">📋 複製高清圖片</button>
+          <button id="btnDownload" class="btn btn-secondary" type="button" data-i18n="btnDownload">⬇ 下載高清 PNG</button>
+        </div>
+
+        <!-- 預覽畫布與 100% 放大切換 -->
+        <div class="preview-toolbar">
+          <span class="preview-hint" data-i18n="previewHint">強化後預覽（可切換 100% 原始像素檢視清晰度）</span>
+          <button id="btnZoomToggle" class="btn-chip" type="button" data-i18n="btnZoomIn">🔍 放大 100% 細節</button>
+        </div>
+        <div id="previewWrap" class="preview-wrap">
+          <img id="previewImg" alt="Enhanced Preview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 2：注意事項與安裝教學 -->
+    <section id="panel-notes" class="tab-panel">
+      <div class="card card-warn">
+        <div class="card-header warn-header" data-i18n="note1Title">⚠️ 重要：切勿使用 WhatsApp 內建裁切／畫筆／加字</div>
+        <p class="note-p" data-i18n="note1Body1">只要在 WhatsApp 貼圖預覽裡動到內建裁切（或塗鴉／打字），即使經過本工具強化仍會變糊：因為 WhatsApp 編輯器會把圖片重新渲染壓縮，且裁小後容易掉出 HD 門檻。</p>
+        <ul class="note-list">
+          <li data-i18n="note1Win"><strong>Windows 局部截圖</strong>：直接按 <code>Win + Shift + S</code> 框選範圍 → 直接貼上送出。</li>
+          <li data-i18n="note1Mac"><strong>Mac 局部截圖到剪貼簿</strong>：按 <code>Command + Control + Shift + 4</code> 框選範圍 → 直接貼上。</li>
+          <li data-i18n="note1Phone"><strong>手機局部截圖</strong>：在系統截圖畫面先裁好範圍存檔，再選進本工具強化後一鍵分享到 WhatsApp。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header" data-i18n="note2Title">💡 必開設定：讓 WhatsApp 預設以 HD 高畫質傳送</div>
+        <p class="note-p" data-i18n="note2Body">打開 WhatsApp 的 <strong>【設定 → 儲存空間與數據 → 媒體上傳畫質】</strong>，選擇 <strong>「HD 高畫質」</strong>；或在每次傳送預覽時點亮右上角 <strong>HD</strong> 按鈕。</p>
+        <p class="note-p muted" data-i18n="note2Doc">若偶爾需要 100% 完全零壓縮（極細報表／設計稿），可點「下載高清 PNG」，再於 WhatsApp 選擇「附加 → 文件」傳送該圖片檔。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header" data-i18n="note3Title">📲 把本工具加入手機主畫面（免下載、可離線像 App 一樣用）</div>
+        <ul class="note-list">
+          <li data-i18n="note3Ios"><strong>iPhone（Safari）</strong>：點底部中央的「分享（方框向上箭頭）」按鈕 → 往下滑點 <strong>「加入主畫面」</strong>。</li>
+          <li data-i18n="note3Android"><strong>Android（Chrome）</strong>：點右上角「⋮」選單 → <strong>「安裝應用程式」</strong>（安裝後還可直接從 Android 系統截圖分享選單一鍵開啟本工具！）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header" data-i18n="note4Title">🔒 100% 離線本機處理・隱私安全保證</div>
+        <p class="note-p" data-i18n="note4Body">所有影像放大、補邊與銳化皆在你的手機或電腦瀏覽器內（HTML5 Canvas）即時完成，<strong>完全不需要後端伺服器、不會上傳任何截圖</strong>，加入主畫面後即使開飛航模式也能照常使用。</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
