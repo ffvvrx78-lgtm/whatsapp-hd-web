@@ -59,6 +59,11 @@ const I18N = {
     note4Title: "🔒 100% 離線本機處理・隱私安全保證",
     note4Body:
       "所有影像放大、補邊與銳化皆在你的手機或電腦瀏覽器內（HTML5 Canvas）即時完成，<strong>完全不需要後端伺服器、不會上傳任何截圖</strong>，加入主畫面後即使開飛航模式也能照常使用。",
+    pcCardTitle: "💻 常用 Windows 電腦？免費下載電腦全自動版",
+    pcCardDesc:
+      "常駐右下角系統匣，按 <code>Win + Shift + S</code> 截圖後 0.2 秒自動強化剪貼簿，直接進 WhatsApp 按 <code>Ctrl + V</code>！免安裝 Python、100% 離線開源。",
+    pcBtnExe: "⬇ 下載 Windows 版 (.exe)",
+    pcBtnGithub: "GitHub 說明與原始碼",
     toastDone: "已完成高清強化！直接分享或複製貼上到 WhatsApp 吧",
     toastCopied: "已複製高清 PNG 到剪貼簿！切到 WhatsApp 按 Ctrl+V 即可",
     toastCopyFail: "目前瀏覽器不支援直接寫入圖片剪貼簿，請點「分享」或「下載 PNG」",
@@ -130,6 +135,11 @@ const I18N = {
     note4Title: "🔒 100% Offline & Private",
     note4Body:
       "All processing runs locally inside your browser using HTML5 Canvas. <strong>Your screenshots never leave your device.</strong>",
+    pcCardTitle: "💻 On Windows PC? Get the Free Auto Desktop App",
+    pcCardDesc:
+      "Runs silently in the system tray — take a <code>Win + Shift + S</code> screenshot and it auto-enhances your clipboard in 0.2s for instant <code>Ctrl + V</code> into WhatsApp. Portable .exe, 100% offline & open source.",
+    pcBtnExe: "⬇ Download Windows (.exe)",
+    pcBtnGithub: "GitHub & Source Code",
     toastDone: "HD enhancement ready! Share or copy directly to WhatsApp.",
     toastCopied: "Copied HD PNG to clipboard! Press Ctrl+V in WhatsApp.",
     toastCopyFail: "Clipboard image copy not supported here — use Share or Download PNG.",

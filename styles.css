@@ -317,6 +317,40 @@ code {
   background: #F1F5F9;
 }
 
+.btn-link {
+  text-decoration: none;
+}
+
+/* Windows 電腦版下載卡 */
+.card-desktop-dl {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+  border-color: #BBF7D0;
+}
+
+.desktop-dl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.desktop-dl-info {
+  flex: 1 1 320px;
+}
+
+.desktop-dl-desc {
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: #334155;
+}
+
+.desktop-dl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* 設定控制項 */
 .setting-group {
   margin-bottom: 12px;

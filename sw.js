@@ -2,7 +2,7 @@
  * Service Worker：提供 100% 離線快取與 Android 系統分享選單（Web Share Target）接收功能。
  */
 
-const CACHE_NAME = "wa-hd-clip-v1";
+const CACHE_NAME = "wa-hd-clip-v2";
 const SHARE_CACHE = "wa-hd-shared-image-v1";
 const SHARE_KEY = "./__shared_image__";
 
